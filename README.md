@@ -1,6 +1,6 @@
 # Mega da Sorte — Analisador e Gerador Estatístico (Mega-Sena)
 
-Script em Python que analisa a frequência histórica das dezenas da Mega-Sena e gera palpites filtrados por critérios estatísticos e de distribuição no volante.
+Script em Python que analisa a frequência histórica das dezenas da Mega-Sena e gera palpites filtrados por critérios estatísticos e de distribuição no volante — com suporte de **6 a 20 dezenas por jogo** (ideal para bolões).
 
 > **Aviso:** Este projeto tem fins educacionais e de estudo em Python e análise de dados. Jogos de loteria são eventos aleatórios e nenhum filtro garante acertos.
 
@@ -8,12 +8,13 @@ Script em Python que analisa a frequência histórica das dezenas da Mega-Sena e
 
 - **Análise de frequência:** lê um histórico real em CSV (`megasena.csv`, se presente na pasta) ou gera uma amostra simulada com pesos baseados em dezenas historicamente frequentes.
 - **Classificação de dezenas:** identifica as 10 dezenas mais sorteadas (**quentes**) e as 10 menos sorteadas (**frias**).
-- **Geração balanceada:** monta jogos com 2 dezenas quentes, 1 fria e 3 neutras.
-- **Filtros de validação:**
-  - **Paridade:** entre 2 e 4 números pares por jogo.
-  - **Soma das dezenas:** soma total entre 130 e 220.
+- **Jogos configuráveis para bolão:** permite escolher primeiro a quantidade de dezenas por jogo (**6 a 20**) e depois quantos jogos gerar, evitando combinações repetidas no mesmo lote.
+- **Geração balanceada:** escala a proporção entre dezenas quentes, frias e neutras conforme o tamanho do jogo.
+- **Filtros de validação proporcionais:**
+  - **Paridade:** mantém equilíbrio proporcional entre pares e ímpares (aprox. 30% a 70% de pares).
+  - **Soma das dezenas:** escala a faixa esperada proporcionalmente à quantidade de dezenas (130 a 220 para jogos de 6 dezenas).
   - **Cobertura de quadrantes:** distribuição em pelo menos 3 dos 4 quadrantes do volante.
-  - **Consecutivos:** evita sequências de 3 ou mais números consecutivos.
+  - **Consecutivos:** limita sequências longas de números consecutivos.
 
 ## Tecnologias utilizadas
 
@@ -42,7 +43,7 @@ Script em Python que analisa a frequência histórica das dezenas da Mega-Sena e
    pip install -r requirements.txt
    ```
 
-4. Execute o script:
+4. Execute o script e informe a quantidade de dezenas e de jogos:
 
    ```bash
    python3 megadasorte.py
